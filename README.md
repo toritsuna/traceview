@@ -1,4 +1,6 @@
 # Traceview
+[Open the live demo](https://toritsuna.github.io/traceview/)
+
 
 A browser-based process explorer for accounts payable. Inspect 24 synthetic invoice cases, follow rework loops and edit individual observations to see how process variants change.
 
