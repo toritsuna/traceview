@@ -1,0 +1,175 @@
+.tools {
+  flex-wrap: wrap;
+  padding: 18px 22px;
+}
+
+.tools button[aria-pressed="true"] {
+  background: #e2f6f1;
+  color: #076959;
+}
+
+.number,
+.name small,
+.note {
+  font-size: 12px;
+  color: #63738b;
+}
+
+.note {
+  margin: 16px 22px;
+  line-height: 1.5;
+}
+
+.list li,
+.tile {
+  display: flex;
+  align-items: center;
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 145px;
+}
+
+.search svg {
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  color: #65768d;
+}
+
+.search input {
+  padding-left: 36px;
+  width: 100%;
+}
+
+.list {
+  padding: 0 14px 14px;
+  margin: 0;
+}
+
+.list li {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 3px 8px;
+  gap: 4px;
+}
+
+.list .active {
+  border-color: #60b9a7;
+  background: #effbf7;
+}
+
+.event,
+.arrows button {
+  background: transparent;
+  border: 0;
+  padding: 7px;
+}
+
+.event {
+  flex: 1;
+  text-align: left;
+  font-size: 13px;
+  gap: 14px;
+}
+
+.tile {
+  width: 37px;
+  height: 37px;
+  justify-content: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.outlook {
+  background: #e4efff;
+  color: #2868bb;
+}
+
+.sap {
+  background: #eee9ff;
+  color: #7656c4;
+}
+
+.excel {
+  background: #daf5e7;
+  color: #187752;
+}
+
+.acrobat {
+  background: #ffe9e6;
+  color: #c75145;
+}
+
+.name {
+  flex: 1;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.name small {
+  display: block;
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+.bar {
+  background: #e4eaf0;
+  width: 19%;
+  height: 6px;
+  border-radius: 4px;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #21a58d;
+  border-radius: 4px;
+}
+
+.arrows button {
+  min-height: 0;
+  padding: 4px;
+  color: #556980;
+}
+
+.arrows svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (width <= 580px) {
+  .bar {
+    display: none;
+  }
+
+  .event {
+    gap: 7px;
+  }
+
+  .tools {
+    padding: 12px;
+  }
+
+  .list {
+    padding: 0 4px 10px;
+  }
+
+  .name {
+    font-size: 13px;
+  }
+
+  .number {
+    font-size: 10px;
+  }
+
+  .list li {
+    padding: 3px;
+  }
+
+  .search {
+    flex-basis: 100%;
+  }
+}

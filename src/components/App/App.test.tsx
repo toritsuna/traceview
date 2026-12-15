@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { it, expect, afterEach } from "vitest";
+import { vi, it, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import App from "./App";
-import { key } from "./storage";
+import { key } from "../../domain/storage";
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -29,7 +29,7 @@ it("persists edits and regroups cases", () => {
   screen.getByText("Review message");
   screen.getByText("1 / 24 cases");
 });
-import { vi } from "vitest";
+
 it("discards unsaved edits on reset", () => {
   const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
   render(<App />);

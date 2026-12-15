@@ -1,0 +1,144 @@
+.wrap {
+  width: min(1160px, 94%);
+  margin: auto;
+}
+
+.root header {
+  background: #14243c;
+  color: white;
+}
+
+.root header .wrap {
+  height: 68px;
+  font-size: 21px;
+}
+
+.logo {
+  background: #5ce0bc;
+  color: #14243c;
+  padding: 5px;
+  border-radius: 9px;
+  width: 33px;
+  height: 33px;
+}
+
+.crumb,
+.root header small {
+  font-size: 14px;
+  color: #b8c6da;
+  margin-left: 10px;
+}
+
+.root header small {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+.title {
+  margin: 34px 0 24px;
+  flex-wrap: wrap;
+}
+
+.title > div {
+  margin-right: auto;
+}
+
+.eyebrow {
+  letter-spacing: 1.7px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #147967;
+}
+
+.title h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin: 6px 0 0;
+}
+
+:where(.root) svg {
+  width: 17px;
+  height: 17px;
+}
+
+:where(.root) input,
+:where(.root) button,
+:where(.root) select {
+  background: white;
+  border: 1px solid #d6deea;
+  color: inherit;
+  border-radius: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  font: inherit;
+  min-width: 0;
+}
+
+:where(.root) button,
+:where(.root) select {
+  cursor: pointer;
+}
+
+:where(.root) button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  gap: 7px;
+}
+
+:where(.root) button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+:where(.root) button:hover:not(:disabled) {
+  background: #e2f6f1;
+  color: #076959;
+}
+
+.layout {
+  display: grid;
+  margin-bottom: 20px;
+  grid-template-columns: minmax(0, 1fr) 325px;
+  align-items: start;
+  gap: 20px;
+}
+
+.insight {
+  margin: 16px 0;
+  background: #dff5ee;
+  color: #16594f;
+  border-radius: 12px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+.root p {
+  margin: 16px 22px;
+  line-height: 1.5;
+}
+
+.root .insight p {
+  margin: 7px 0 0;
+}
+
+@media (width <= 950px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .title > div {
+    width: 100%;
+  }
+}
+
+@media (width <= 580px) {
+  .crumb {
+    display: none;
+  }
+
+  .title h1 {
+    font-size: 27px;
+  }
+}
