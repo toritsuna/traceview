@@ -1,8 +1,14 @@
 import styles from "./App.module.css";
 import ui from "../../ui.module.css";
-import { useState } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { Activity, Download, RotateCcw } from "lucide-react";
-import { demo, total, variants, type Step } from "../../domain/model";
+import {
+  demo,
+  total,
+  variantIndex,
+  moveById,
+  type Step,
+} from "../../domain/model";
 import { load, key } from "../../domain/storage";
 import { CaseMetrics } from "../CaseMetrics/CaseMetrics";
 import { EventSequence } from "../EventSequence/EventSequence";
@@ -18,17 +24,16 @@ export default function App() {
   const [warning, warn] = useState(false);
   const run = runs.find((r) => r.id === runId)!;
   const { steps } = run;
-  const groups = variants(runs);
-  const visible = filterSteps(steps, filters);
+  const { byId, variantCount } = useMemo(() => variantIndex(runs), [runs]);
+  const stats = byId.get(runId)!;
+  const visible = useMemo(() => filterSteps(steps, filters), [steps, filters]);
   const current = (
     visible.find(({ step }) => step.id === selected) ?? visible[0]
   )?.step;
   const duration = total(steps);
   const hand = total(steps.filter((s) => s.manual));
-  function clear() {
-    setFilters(emptyFilters);
-  }
-  function persist(next: typeof runs) {
+  const clear = useCallback(() => setFilters(emptyFilters), []);
+  const persist = useCallback((next: typeof runs) => {
     setRuns(next);
     try {
       localStorage.setItem(key, JSON.stringify(next));
@@ -36,11 +41,21 @@ export default function App() {
     } catch {
       warn(true);
     }
-  }
-  function update(next: Step[]) {
-    persist(runs.map((r) => (r === run ? { ...run, steps: next } : r)));
-  }
-  function add() {
+  }, []);
+  const update = useCallback(
+    (next: Step[]) => {
+      persist(runs.map((r) => (r === run ? { ...run, steps: next } : r)));
+    },
+    [runs, run, persist],
+  );
+  const onMove = useCallback(
+    (id: string, direction: -1 | 1) => {
+      const next = moveById(steps, id, direction);
+      if (next !== steps) update(next);
+    },
+    [steps, update],
+  );
+  const add = useCallback(() => {
     const step: Step = {
       id: crypto.randomUUID(),
       app: "SAP",
@@ -51,7 +66,7 @@ export default function App() {
     update([...steps, step]);
     clear();
     select(step.id);
-  }
+  }, [steps, update, clear]);
   return (
     <div className={styles.root}>
       <header>
@@ -69,6 +84,7 @@ export default function App() {
             <h1>Invoice processing</h1>
           </div>
           <select
+            className={ui.control}
             aria-label="Case"
             value={runId}
             onChange={(e) => {
@@ -79,12 +95,12 @@ export default function App() {
           >
             {runs.map((r) => (
               <option key={r.id} value={r.id}>
-                {r.id} · V{groups.findIndex((g) => g.includes(r)) + 1}
+                {r.id} · V{byId.get(r.id)!.rank}
               </option>
             ))}
           </select>
-          <button onClick={() => download(run)}>
-            <Download />
+          <button className={ui.control} onClick={() => download(run)}>
+            <Download className={ui.icon} />
             Export JSON
           </button>
         </div>
@@ -96,20 +112,22 @@ export default function App() {
         <CaseMetrics
           duration={duration}
           hand={hand}
-          run={run}
-          groups={groups}
+          stepCount={steps.length}
+          rank={stats.rank}
+          frequency={stats.frequency}
+          variantCount={variantCount}
           caseCount={runs.length}
         />
         <div className={styles.layout}>
           <EventSequence
-            steps={steps}
+            stepCount={steps.length}
             visible={visible}
-            current={current}
+            currentId={current?.id}
             duration={duration}
             filters={filters}
             onFilter={setFilters}
             select={select}
-            update={update}
+            onMove={onMove}
             add={add}
             clear={clear}
           />
@@ -154,6 +172,7 @@ export default function App() {
               </p>
             </div>
             <button
+              className={ui.control}
               onClick={() => {
                 if (confirm("Reset all 24 cases and discard edits?")) {
                   persist(demo);
@@ -163,7 +182,7 @@ export default function App() {
                 }
               }}
             >
-              <RotateCcw />
+              <RotateCcw className={ui.icon} />
               Reset all cases
             </button>
           </aside>

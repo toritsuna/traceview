@@ -1,3 +1,4 @@
+import { memo } from "react";
 import styles from "./EventSequence.module.css";
 import ui from "../../ui.module.css";
 import {
@@ -10,52 +11,53 @@ import {
   Database,
   FileText,
 } from "lucide-react";
-import { apps, time, move, type Step } from "../../domain/model";
+import { apps, time } from "../../domain/model";
 import type { Filters, VisibleStep } from "./filters";
 const icons = { Outlook: Mail, Excel: Sheet, SAP: Database, Acrobat: FileText };
 
 type Props = {
-  steps: Step[];
+  stepCount: number;
   visible: VisibleStep[];
-  current?: Step;
+  currentId?: string;
   duration: number;
   filters: Filters;
   onFilter: (next: Filters) => void;
   select: (id: string) => void;
-  update: (steps: Step[]) => void;
+  onMove: (id: string, direction: -1 | 1) => void;
   add: () => void;
   clear: () => void;
 };
-export function EventSequence({
-  steps,
+export const EventSequence = memo(function EventSequence({
+  stepCount,
   visible,
-  current,
+  currentId,
   duration,
   filters,
   onFilter,
   select,
-  update,
+  onMove,
   add,
   clear,
 }: Props) {
   const { query, app, manual } = filters;
-  const filtered = visible.length !== steps.length;
+  const filtered = visible.length !== stepCount;
   return (
     <section className={ui.panel}>
       <div className={ui.row + " " + ui.heading}>
         <h2>Event sequence</h2>
         <span>
-          {visible.length} of {steps.length}
+          {visible.length} of {stepCount}
         </span>
-        <button onClick={add}>
-          <Plus />
+        <button className={ui.control} onClick={add}>
+          <Plus className={ui.icon} />
           Add step
         </button>
       </div>
       <div className={ui.row + " " + styles.tools}>
         <div className={styles.search}>
-          <Search />
+          <Search className={ui.icon} />
           <input
+            className={ui.control}
             aria-label="Search steps"
             placeholder="Search steps"
             value={query}
@@ -63,6 +65,7 @@ export function EventSequence({
           />
         </div>
         <select
+          className={ui.control}
           aria-label="Filter application"
           value={app}
           onChange={(e) => onFilter({ ...filters, app: e.target.value })}
@@ -73,6 +76,7 @@ export function EventSequence({
           ))}
         </select>
         <button
+          className={ui.control}
           aria-pressed={manual}
           onClick={() => onFilter({ ...filters, manual: !manual })}
         >
@@ -82,18 +86,20 @@ export function EventSequence({
       {filtered && (
         <div className={ui.row + " " + styles.note}>
           Clear filters to reorder steps.
-          <button onClick={clear}>Clear filters</button>
+          <button className={ui.control} onClick={clear}>
+            Clear filters
+          </button>
         </div>
       )}
-      {!current && <p>No matching steps.</p>}
+      {visible.length === 0 && <p>No matching steps.</p>}
       <ol className={styles.list}>
         {visible.map(({ step: s, index: i }) => {
           const Icon = icons[s.app];
           return (
-            <li key={s.id} className={s === current ? styles.active : ""}>
+            <li key={s.id} className={s.id === currentId ? styles.active : ""}>
               <button
-                className={styles.event}
-                aria-pressed={s === current}
+                className={ui.control + " " + styles.event}
+                aria-pressed={s.id === currentId}
                 onClick={() => select(s.id)}
               >
                 <span className={styles.number}>
@@ -102,7 +108,7 @@ export function EventSequence({
                 <span
                   className={styles[s.app.toLowerCase()] + " " + styles.tile}
                 >
-                  <Icon />
+                  <Icon className={ui.icon} />
                 </span>
                 <span className={styles.name}>
                   {s.name}
@@ -116,14 +122,19 @@ export function EventSequence({
                 {time(s.seconds)}
               </button>
               <div className={styles.arrows}>
-                {[-1, 1].map((d) => (
+                {([-1, 1] as const).map((d) => (
                   <button
+                    className={ui.control}
                     key={d}
-                    disabled={filtered || !steps[i + d]}
+                    disabled={filtered || i + d < 0 || i + d >= stepCount}
                     aria-label={"Move " + s.name + (d === 1 ? " down" : " up")}
-                    onClick={() => update(move(steps, i, d))}
+                    onClick={() => onMove(s.id, d)}
                   >
-                    {d === 1 ? <ArrowDown /> : <ArrowUp />}
+                    {d === 1 ? (
+                      <ArrowDown className={ui.icon} />
+                    ) : (
+                      <ArrowUp className={ui.icon} />
+                    )}
                   </button>
                 ))}
               </div>
@@ -133,4 +144,4 @@ export function EventSequence({
       </ol>
     </section>
   );
-}
+});

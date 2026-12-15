@@ -24,6 +24,7 @@ export function StepEditor({
       <label>
         Step name
         <input
+          className={ui.control}
           required
           maxLength={70}
           value={draft.name}
@@ -33,6 +34,7 @@ export function StepEditor({
       <label>
         Application
         <select
+          className={ui.control}
           value={draft.app}
           onChange={(e) =>
             set({ ...draft, app: e.target.value as Step["app"] })
@@ -46,6 +48,7 @@ export function StepEditor({
       <label>
         Duration (seconds)
         <input
+          className={ui.control}
           type="number"
           required
           min={1}
@@ -57,6 +60,7 @@ export function StepEditor({
       <label>
         Execution
         <select
+          className={ui.control}
           value={draft.manual ? "Manual" : "Automated"}
           onChange={(e) =>
             set({ ...draft, manual: e.target.value === "Manual" })
@@ -67,12 +71,20 @@ export function StepEditor({
         </select>
       </label>
       <div className={ui.row}>
-        <button className={styles.primary} disabled={!valid(draft)}>
+        <button
+          className={ui.control + " " + styles.primary}
+          disabled={!valid(draft)}
+        >
           Save step
         </button>
         {remove && (
-          <button type="button" aria-label="Delete step" onClick={remove}>
-            <Trash2 />
+          <button
+            className={ui.control}
+            type="button"
+            aria-label="Delete step"
+            onClick={remove}
+          >
+            <Trash2 className={ui.icon} />
           </button>
         )}
       </div>

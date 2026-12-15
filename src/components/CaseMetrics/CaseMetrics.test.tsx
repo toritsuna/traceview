@@ -1,16 +1,18 @@
 // @vitest-environment jsdom
 import { it, afterEach } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import { demo, variants } from "../../domain/model";
+
 import { CaseMetrics } from "./CaseMetrics";
 
 afterEach(cleanup);
 it("shows the frequency of a correction path and formats the time", () => {
   render(
     <CaseMetrics
-      run={demo[1]}
-      groups={variants(demo)}
-      caseCount={demo.length}
+      stepCount={10}
+      rank={2}
+      variantCount={3}
+      frequency={6}
+      caseCount={24}
       duration={125}
       hand={0}
     />,

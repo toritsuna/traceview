@@ -8,7 +8,7 @@ A browser-based process explorer for accounts payable. Inspect 24 synthetic invo
 
 ## Run locally
 
-Use Node.js 24 and npm. No credentials or backend required.
+Use Node.js 24.15.0 or a newer 24.x release and npm. No credentials or backend required.
 
 ```sh
 npm ci

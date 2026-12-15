@@ -1,24 +1,34 @@
+import { memo } from "react";
 import styles from "./CaseMetrics.module.css";
 import ui from "../../ui.module.css";
 import { Clock, Hand, Layers, GitFork } from "lucide-react";
-import { time, type Run } from "../../domain/model";
+import { time } from "../../domain/model";
 type Props = {
   duration: number;
   hand: number;
-  run: Run;
-  groups: Run[][];
+  stepCount: number;
+  rank: number;
+  variantCount: number;
+  frequency: number;
   caseCount: number;
 };
-export function CaseMetrics({ duration, hand, run, groups, caseCount }: Props) {
-  const group = groups.find((g) => g.includes(run))!;
+export const CaseMetrics = memo(function CaseMetrics({
+  duration,
+  hand,
+  stepCount,
+  rank,
+  variantCount,
+  frequency,
+  caseCount,
+}: Props) {
   const metrics = [
     [Clock, "Case duration", time(duration)],
     [Hand, "Manual time", time(hand)],
-    [Layers, "Steps", run.steps.length],
+    [Layers, "Steps", stepCount],
     [
       GitFork,
-      `Variant ${groups.indexOf(group) + 1} of ${groups.length}`,
-      `${group.length} / ${caseCount} cases`,
+      `Variant ${rank} of ${variantCount}`,
+      `${frequency} / ${caseCount} cases`,
     ],
   ] as const;
   return (
@@ -26,7 +36,7 @@ export function CaseMetrics({ duration, hand, run, groups, caseCount }: Props) {
       {metrics.map(([Icon, label, value]) => (
         <article className={ui.panel} key={label}>
           <div className={ui.row}>
-            <Icon />
+            <Icon className={ui.icon} />
             {label}
           </div>
           <b>{value}</b>
@@ -34,4 +44,4 @@ export function CaseMetrics({ duration, hand, run, groups, caseCount }: Props) {
       ))}
     </section>
   );
-}
+});

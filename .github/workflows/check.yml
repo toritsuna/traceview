@@ -11,7 +11,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund --no-progress --loglevel=error
       - run: npm run lint
       - run: npm test
       - run: npm run build -- --base=/traceview/

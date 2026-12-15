@@ -56,47 +56,6 @@
   margin: 6px 0 0;
 }
 
-:where(.root) svg {
-  width: 17px;
-  height: 17px;
-}
-
-:where(.root) input,
-:where(.root) button,
-:where(.root) select {
-  background: white;
-  border: 1px solid #d6deea;
-  color: inherit;
-  border-radius: 8px;
-  min-height: 38px;
-  padding: 8px 12px;
-  font: inherit;
-  min-width: 0;
-}
-
-:where(.root) button,
-:where(.root) select {
-  cursor: pointer;
-}
-
-:where(.root) button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  gap: 7px;
-}
-
-:where(.root) button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-:where(.root) button:hover:not(:disabled) {
-  background: #e2f6f1;
-  color: #076959;
-}
-
 .layout {
   display: grid;
   margin-bottom: 20px;
