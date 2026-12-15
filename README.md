@@ -8,14 +8,24 @@ A browser-based process explorer for accounts payable. Inspect 24 synthetic invo
 
 ## Run locally
 
-Use Node.js 24 and npm. No credentials or backend required.
+Use Node.js 24.15.0 or a newer 24.x release and npm. No credentials or backend required.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Run `npm test` for Vitest, `npm run build` for strict TypeScript checks and a production bundle, and `npm run preview` to serve that bundle locally. GitHub Actions repeats installation, tests and build on pushes and pull requests.
+Open the URL printed by Vite. Run the same checks as CI before pushing changes.
+
+```sh
+npm run lint
+npm test
+npm run build
+```
+
+ESLint checks TypeScript and React Hooks. Stylelint checks all source stylesheets. Use `npm run lint:js` or `npm run lint:css` for a single check. Both reject warnings. The project uses TypeScript 6 to match the supported range of typescript-eslint.
+
+Use `npm run preview` to serve the production bundle locally. GitHub Actions checks every push and pull request. Only successful pushes to main deploy to GitHub Pages.
 
 ## Two-minute walkthrough
 
@@ -26,10 +36,18 @@ Open the URL printed by Vite. Run `npm test` for Vitest, `npm run build` for str
 
 ## Design
 
-- `src/model.ts` defines the event schema, deterministic fixtures, ordered path grouping, validation and immutable moves.
-- `src/App.tsx` owns the cases and view controls. Editor keeps an isolated draft. Switching steps discards unsaved fields. Add, move and delete apply immediately. Reordering is disabled when events are hidden.
-- `src/storage.ts` checks the versioned local snapshot before use. Corrupt snapshots fall back to fixtures. If writes fail, a warning appears and the session continues in memory.
-- Tests exercise domain invariants and user interactions through React Testing Library and jsdom.
+Each folder under `src/components` contains the component, its CSS Module, its tests and any helpers specific to that feature.
+
+| Folder | Responsibility |
+| --- | --- |
+| App | Case selection, persistence, filter state, JSON export and integration tests |
+| CaseMetrics | Whole-case totals and variant frequency |
+| EventSequence | Search, filtering, original positions and reordering |
+| StepEditor | Local draft, validation feedback and save/delete controls |
+
+Shared process types, fixtures, transformations and storage live in `src/domain`. The app imports shared layout classes from `src/ui.module.css`. Only the box sizing reset and body defaults live in `src/global.css`.
+
+The editor keeps an isolated draft. Switching steps discards unsaved fields. Add, move and delete apply immediately. Reordering is disabled when events are hidden. The versioned local snapshot falls back to fixtures if corrupt. When writes fail, a warning appears and the session continues in memory.
 
 Each case is a sequential list. Duration sums active seconds and excludes waiting and parallel work. Variants compare ordered pairs of application and trimmed, lowercased activity name. Repetitions matter. Time and execution mode do not affect grouping. Variant numbers reflect current frequency rank and can change after edits.
 

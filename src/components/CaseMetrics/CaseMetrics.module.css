@@ -1,0 +1,42 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metrics article {
+  padding: 19px 22px;
+  color: #53637a;
+}
+
+.metrics article svg {
+  color: #148474;
+}
+
+.metrics b {
+  display: block;
+  color: #182a44;
+  font-size: 25px;
+  margin-top: 12px;
+}
+
+@media (width <= 950px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width <= 580px) {
+  .metrics {
+    gap: 8px;
+  }
+
+  .metrics article {
+    padding: 12px;
+  }
+
+  .metrics b {
+    font-size: 19px;
+  }
+}

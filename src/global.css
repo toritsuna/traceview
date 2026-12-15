@@ -1,0 +1,11 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f6fa;
+  color: #192841;
+  font:
+    14px Arial,
+    sans-serif;
+}

@@ -1,0 +1,25 @@
+.form {
+  padding: 18px 22px;
+}
+
+.form label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 17px;
+}
+
+.form label input,
+.form label select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.primary {
+  flex: 1;
+  background: #0a7767;
+  color: white;
+}

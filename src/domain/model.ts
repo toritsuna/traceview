@@ -66,3 +66,18 @@ export function valid(s: Step) {
     s.seconds <= 3600
   );
 }
+
+export function variantIndex(runs: Run[]) {
+  const groups = variants(runs);
+  const byId = new Map<string, { rank: number; frequency: number }>();
+  groups.forEach((group, i) => {
+    const stats = { rank: i + 1, frequency: group.length };
+    for (const run of group) byId.set(run.id, stats);
+  });
+  return { byId, variantCount: groups.length };
+}
+
+export function moveById(steps: Step[], id: string, direction: -1 | 1) {
+  const index = steps.findIndex((step) => step.id === id);
+  return index === -1 ? steps : move(steps, index, direction);
+}
